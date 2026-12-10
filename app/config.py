@@ -1,10 +1,17 @@
+import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _default_db_url() -> str:
+    if os.environ.get("VERCEL"):
+        return "sqlite:////tmp/lims_local.db"
+    return "sqlite:///./lims_local.db"
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    DATABASE_URL: str = "sqlite:///./lims_local.db"
+    DATABASE_URL: str = _default_db_url()
     HOST: str = "0.0.0.0"
     PORT: int = 8000
     SECRET_KEY: str = "dev-insecure-secret-key-change-in-production"
