@@ -169,3 +169,16 @@ class AuditLog(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
 
     user: Mapped["User | None"] = relationship(foreign_keys=[user_id])
+
+
+class Reagent(Base):
+    __tablename__ = "reagents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    lot_number: Mapped[str] = mapped_column(String(64), nullable=False)
+    quantity: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    unit: Mapped[str] = mapped_column(String(32), default="kits", nullable=False)
+    expiry_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    min_threshold: Mapped[float] = mapped_column(Float, default=5.0, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)

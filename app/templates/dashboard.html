@@ -9,6 +9,19 @@
   <div class="kpi bad"><b>{{ stats.critical_count }}</b><span>Critical Flags</span></div>
 </div>
 
+<div class="card row">
+  <b style="margin-right:8px">Quick Actions:</b>
+  <a class="btn sm" href="/patients">+ Register Patient</a>
+  <a class="btn sm" href="/orders">+ New Lab Order</a>
+  <a class="btn sec sm" href="/specimens">Specimen Accessioning</a>
+  {% if user.role in ('Admin', 'Lab_Tech', 'Supervisor') %}
+  <a class="btn sec sm" href="/worklist">Bench Worklist</a>
+  {% endif %}
+  {% if user.role in ('Admin', 'Supervisor') %}
+  <a class="btn ok sm" href="/verification">Verification Queue</a>
+  {% endif %}
+</div>
+
 <div class="card">
   <h2>Recent Lab Orders</h2>
   <table class="t">

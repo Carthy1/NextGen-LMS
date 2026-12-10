@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block page_title %}Laboratory Analytics{% endblock %}
+{% block content %}
+<div class="kpis">
+  <div class="kpi"><b>{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(total_billed) }}</b><span>Total Billed</span></div>
+  <div class="kpi ok"><b>{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(total_collected) }}</b><span>Total Collected</span></div>
+  <div class="kpi warn"><b>{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(outstanding) }}</b><span>Outstanding Balance</span></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+  <div class="card">
+    <h2>Orders by Status</h2>
+    <table class="t">
+      <thead><tr><th>Status</th><th class="right">Count</th></tr></thead>
+      <tbody>
+        {% for st, cnt in by_status %}
+        <tr><td>{{ st }}</td><td class="right mono"><b>{{ cnt }}</b></td></tr>
+        {% else %}
+        <tr><td colspan="2" class="mute">No data</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Volume by Department</h2>
+    <table class="t">
+      <thead><tr><th>Department</th><th class="right">Tests</th></tr></thead>
+      <tbody>
+        {% for dept, cnt in by_dept %}
+        <tr><td>{{ dept }}</td><td class="right mono"><b>{{ cnt }}</b></td></tr>
+        {% else %}
+        <tr><td colspan="2" class="mute">No data</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Top Ordered Tests</h2>
+    <table class="t">
+      <thead><tr><th>Test</th><th class="right">Count</th></tr></thead>
+      <tbody>
+        {% for code, name, cnt in top_tests %}
+        <tr><td><b>{{ code }}</b> — {{ name }}</td><td class="right mono">{{ cnt }}</td></tr>
+        {% else %}
+        <tr><td colspan="2" class="mute">No data</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Result Flags Summary</h2>
+    <table class="t">
+      <thead><tr><th>Flag</th><th class="right">Count</th></tr></thead>
+      <tbody>
+        {% for flg, cnt in by_flag %}
+        <tr><td><span class="badge {% if flg in ('Critical_Low', 'Critical_High') %}bad{% elif flg in ('Low', 'High', 'Abnormal') %}warn{% else %}ok{% endif %}">{{ flg }}</span></td><td class="right mono">{{ cnt }}</td></tr>
+        {% else %}
+        <tr><td colspan="2" class="mute">No results yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -9,7 +9,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
 from app.database import engine, init_db
-from app.routers import audit, auth, orders, patients, reports, results, specimens, tests_catalog
+from app.routers import analytics, audit, auth, inventory, orders, patients, reports, results, specimens, tests_catalog, users
 
 
 @asynccontextmanager
@@ -67,3 +67,6 @@ app.include_router(tests_catalog.router)
 app.include_router(results.router)
 app.include_router(reports.router)
 app.include_router(audit.router)
+app.include_router(users.router)
+app.include_router(inventory.router)
+app.include_router(analytics.router)

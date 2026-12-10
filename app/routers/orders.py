@@ -143,3 +143,21 @@ def record_payment(
     log_audit(db, table_name="lab_orders", record_id=order.id, action="UPDATE", user_id=user.id, new_data={"amount_paid": str(new_paid), "payment_status": order.payment_status}, request=request)
     db.commit()
     return RedirectResponse(url="/orders", status_code=status.HTTP_303_SEE_OTHER)
+
+
+@router.post("/{order_id}/cancel")
+def cancel_order(
+    request: Request,
+    order_id: int,
+    user: User = Depends(require_roles("Admin", "Reception", "Supervisor")),
+    db: Session = Depends(get_db),
+):
+    order = db.get(LabOrder, order_id)
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+    if any(it.status in ("Verified", "Amended") for it in order.items):
+        raise HTTPException(status_code=409, detail="Cannot cancel an order with verified results")
+    order.status = "Cancelled"
+    log_audit(db, table_name="lab_orders", record_id=order.id, action="UPDATE", user_id=user.id, new_data={"status": "Cancelled"}, request=request)
+    db.commit()
+    return RedirectResponse(url="/orders", status_code=status.HTTP_303_SEE_OTHER)

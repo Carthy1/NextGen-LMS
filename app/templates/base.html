@@ -30,8 +30,15 @@
       <a href="/verification" class="{% if active_nav == 'verification' %}on{% endif %}">Verification</a>
       {% endif %}
       <a href="/catalog" class="{% if active_nav == 'catalog' %}on{% endif %}">Test Catalog</a>
+      {% if user.role in ('Admin', 'Lab_Tech', 'Supervisor') %}
+      <a href="/inventory" class="{% if active_nav == 'inventory' %}on{% endif %}">Inventory</a>
+      {% endif %}
       {% if user.role in ('Admin', 'Supervisor') %}
+      <a href="/analytics" class="{% if active_nav == 'analytics' %}on{% endif %}">Analytics</a>
       <a href="/audit" class="{% if active_nav == 'audit' %}on{% endif %}">Audit Logs</a>
+      {% endif %}
+      {% if user.role == 'Admin' %}
+      <a href="/users" class="{% if active_nav == 'users' %}on{% endif %}">Staff Users</a>
       {% endif %}
     </nav>
   </aside>
