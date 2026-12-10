@@ -15,6 +15,15 @@ from app.routers import audit, auth, orders, patients, reports, results, specime
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    from app.database import SessionLocal
+    from app.models import User
+    db = SessionLocal()
+    try:
+        if db.query(User).count() == 0:
+            from scripts.seed_data import seed
+            seed()
+    finally:
+        db.close()
     yield
 
 
