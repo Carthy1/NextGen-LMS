@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block page_title %}Test Catalog &amp; Reference Ranges{% endblock %}
+{% block content %}
+{% if user.role in ('Admin', 'Supervisor') %}
+<div class="card">
+  <h2>Add Test</h2>
+  <form method="post" action="/catalog/tests" class="fg">
+    <div><label>Code</label><input name="code" placeholder="e.g. CBC" required></div>
+    <div><label>Name</label><input name="name" required></div>
+    <div><label>Department</label><select name="department"><option>Hematology</option><option>Biochemistry</option><option>Microbiology</option><option>Serology</option><option>Urinalysis</option><option>General</option></select></div>
+    <div><label>Unit</label><input name="unit" placeholder="g/dL, mmol/L..."></div>
+    <div><label>Result Type</label><select name="result_type"><option>Numeric</option><option>Qualitative</option><option>Text</option></select></div>
+    <div><label>Specimen</label><select name="default_specimen_type"><option>Serum</option><option>Whole_Blood</option><option>Plasma</option><option>Urine</option><option>Stool</option><option>Swab</option><option>Other</option></select></div>
+    <div><label>Price</label><input name="price" type="number" step="0.01" value="0.00"></div>
+    <div style="align-self:end"><button class="btn" type="submit">Add Test</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Add Reference Range</h2>
+  <form method="post" action="/catalog/ranges" class="fg">
+    <div>
+      <label>Test</label>
+      <select name="test_id">{% for t in tests %}<option value="{{ t.id }}">{{ t.code }} — {{ t.name }}</option>{% endfor %}</select>
+    </div>
+    <div><label>Sex</label><select name="sex"><option value="Any">Any</option><option value="M">M</option><option value="F">F</option></select></div>
+    <div><label>Age Min (days)</label><input name="age_min_days" type="number" value="0"></div>
+    <div><label>Age Max (days)</label><input name="age_max_days" type="number" value="43800"></div>
+    <div><label>Normal Min</label><input name="normal_min" type="number" step="any"></div>
+    <div><label>Normal Max</label><input name="normal_max" type="number" step="any"></div>
+    <div><label>Critical Low</label><input name="critical_low" type="number" step="any"></div>
+    <div><label>Critical High</label><input name="critical_high" type="number" step="any"></div>
+    <div><label>Normal Text (Qualitative)</label><input name="normal_text" placeholder="e.g. Negative"></div>
+    <div style="align-self:end"><button class="btn" type="submit">Add Range</button></div>
+  </form>
+</div>
+
+<div class="card row" style="justify-content:space-between">
+  <a class="btn sec sm" href="/catalog/export.csv">Export CSV</a>
+  <form method="post" action="/catalog/import" enctype="multipart/form-data" class="row" style="margin:0">
+    <input type="file" name="file" accept=".csv" required style="width:auto">
+    <button class="btn sm" type="submit">Import CSV</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Tests</h2>
+  <table class="t">
+    <thead><tr><th>Code</th><th>Name</th><th>Department</th><th>Type</th><th>Specimen</th><th class="right">Price</th><th>Ranges</th></tr></thead>
+    <tbody>
+      {% for t in tests %}
+      <tr>
+        <td class="mono"><b>{{ t.code }}</b></td>
+        <td>{{ t.name }}</td>
+        <td>{{ t.department }}</td>
+        <td>{{ t.result_type }}</td>
+        <td>{{ t.default_specimen_type }}</td>
+        <td class="right mono">{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(t.price) }}</td>
+        <td class="small mute">{{ t.reference_ranges|length }} rule(s)</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

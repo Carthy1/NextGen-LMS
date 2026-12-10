@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Receipt {{ order.order_number }}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/print.css">
+</head>
+<body style="background:#fff;padding:24px">
+<div style="max-width:480px;margin:0 auto;border:1px solid #ccc;padding:20px">
+  <div class="no-print" style="margin-bottom:12px">
+    <button class="btn sm" onclick="window.print()">Print Receipt</button>
+    <a class="btn sec sm" href="/orders">Back to Orders</a>
+  </div>
+  <h2 style="margin:0;color:var(--blue)">{{ lab.LAB_NAME }}</h2>
+  <div class="small mute">{{ lab.LAB_ADDRESS }} | {{ lab.LAB_PHONE }}</div>
+  <hr>
+  <div><b>Receipt / Order:</b> <span class="mono">{{ order.order_number }}</span></div>
+  <div><b>Patient:</b> {{ order.patient.full_name }} ({{ order.patient.patient_code }})</div>
+  <div><b>Date:</b> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+  <hr>
+  <table class="t">
+    <thead><tr><th>Test</th><th class="right">Fee</th></tr></thead>
+    <tbody>
+      {% for it in order.items %}
+      <tr><td>{{ it.test.code }} — {{ it.test.name }}</td><td class="right mono">{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(it.test.price) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <hr>
+  <div class="row" style="justify-content:space-between"><b>Total:</b><b class="mono">{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(order.total_amount) }}</b></div>
+  <div class="row" style="justify-content:space-between"><span>Paid:</span><span class="mono">{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(order.amount_paid) }}</span></div>
+  <div class="row" style="justify-content:space-between"><span>Status:</span><b>{{ order.payment_status }}</b></div>
+</div>
+</body>
+</html>

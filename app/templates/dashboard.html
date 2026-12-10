@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="kpis">
+  <div class="kpi"><b>{{ stats.total_orders }}</b><span>Total Orders</span></div>
+  <div class="kpi warn"><b>{{ stats.pending_specimens }}</b><span>Pending Collection</span></div>
+  <div class="kpi"><b>{{ stats.pending_results }}</b><span>Pending Results</span></div>
+  <div class="kpi ok"><b>{{ stats.awaiting_verify }}</b><span>Awaiting Verification</span></div>
+  <div class="kpi bad"><b>{{ stats.critical_count }}</b><span>Critical Flags</span></div>
+</div>
+
+<div class="card">
+  <h2>Recent Lab Orders</h2>
+  <table class="t">
+    <thead>
+      <tr>
+        <th>Order #</th>
+        <th>Patient</th>
+        <th>Status</th>
+        <th>Payment</th>
+        <th class="right">Total</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in recent_orders %}
+      <tr>
+        <td class="mono">{{ o.order_number }}</td>
+        <td>{{ o.patient.full_name }} <span class="mute small">({{ o.patient.patient_code }})</span></td>
+        <td><span class="badge {% if o.status == 'Completed' %}ok{% elif o.status == 'Partially_Verified' %}warn{% endif %}">{{ o.status }}</span></td>
+        <td><span class="badge {% if o.payment_status == 'Paid' %}ok{% elif o.payment_status == 'Partial' %}warn{% else %}bad{% endif %}">{{ o.payment_status }}</span></td>
+        <td class="right mono">{{ lab.CURRENCY_SYMBOL }}{{ "%.2f"|format(o.total_amount) }}</td>
+        <td>
+          <a class="btn sec sm" href="/orders/{{ o.id }}/results">Results</a>
+          <a class="btn sec sm" href="/reports/orders/{{ o.id }}" target="_blank">A4 Report</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="mute">No orders yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

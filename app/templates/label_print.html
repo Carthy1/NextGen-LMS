@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Label {{ specimen.specimen_code }}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/print.css">
+  <script src="/static/js/app.js"></script>
+</head>
+<body style="background:#fff;padding:16px">
+<div class="no-print" style="margin-bottom:12px">
+  <button class="btn sm" onclick="window.print()">Print Label</button>
+  <a class="btn sec sm" href="/specimens">Back</a>
+</div>
+<div style="width:260px;border:1px solid #000;padding:8px;text-align:center">
+  <div style="font-size:11px;font-weight:700">{{ specimen.order.patient.full_name }} ({{ specimen.order.patient.sex }})</div>
+  <div style="font-size:10px">{{ specimen.order.order_number }} | {{ specimen.specimen_type }}</div>
+  <div id="bc" style="margin-top:4px"></div>
+</div>
+<script>renderBarcodeSVG("bc", "{{ specimen.specimen_code }}");</script>
+</body>
+</html>

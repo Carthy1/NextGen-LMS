@@ -1,0 +1,15 @@
+[Unit]
+Description=On-Premise Medical LIMS (FastAPI)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=lims
+WorkingDirectory=/opt/lims-fastapi
+EnvironmentFile=/opt/lims-fastapi/.env
+ExecStart=/opt/lims-fastapi/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

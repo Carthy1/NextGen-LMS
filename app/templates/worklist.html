@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block page_title %}Bench Worklist{% endblock %}
+{% block content %}
+<div class="card row" style="justify-content:space-between">
+  <h2 style="margin:0">Pending &amp; Entered Worklist</h2>
+  <form method="get" action="/worklist" class="row" style="margin:0">
+    <select name="department" style="width:180px">
+      <option value="">All Departments</option>
+      {% for d in ['Hematology', 'Biochemistry', 'Microbiology', 'Serology', 'Urinalysis', 'General'] %}
+      <option value="{{ d }}" {% if department == d %}selected{% endif %}>{{ d }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn sec sm" type="submit">Filter</button>
+  </form>
+</div>
+
+<div class="card">
+  <table class="t">
+    <thead><tr><th>Order #</th><th>Specimen</th><th>Patient</th><th>Test</th><th>Department</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for it in items %}
+      <tr>
+        <td class="mono">{{ it.order.order_number }}</td>
+        <td class="mono">{{ it.specimen.specimen_code if it.specimen else '—' }}</td>
+        <td>{{ it.order.patient.full_name }} ({{ it.order.patient.sex }})</td>
+        <td><b>{{ it.test.code }}</b> — {{ it.test.name }}</td>
+        <td>{{ it.test.department }}</td>
+        <td><span class="badge {% if it.status == 'Entered' %}warn{% endif %}">{{ it.status }}</span></td>
+        <td><a class="btn sm" href="/orders/{{ it.order_id }}/results">Enter Results</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="mute">No pending items in worklist.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

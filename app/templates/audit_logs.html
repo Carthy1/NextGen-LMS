@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block page_title %}Audit Logs{% endblock %}
+{% block content %}
+<div class="card row" style="justify-content:space-between">
+  <h2 style="margin:0">System Audit Trail (Append-Only)</h2>
+  <form method="get" action="/audit" class="row" style="margin:0">
+    <select name="action" style="width:150px">
+      <option value="">All Actions</option>
+      {% for a in ['CREATE', 'UPDATE', 'VERIFY', 'AMEND', 'REJECT', 'PRINT', 'LOGIN'] %}
+      <option value="{{ a }}" {% if action == a %}selected{% endif %}>{{ a }}</option>
+      {% endfor %}
+    </select>
+    <input name="table_name" value="{{ table_name }}" placeholder="Table name..." style="width:160px">
+    <button class="btn sec sm" type="submit">Filter</button>
+  </form>
+</div>
+
+<div class="card">
+  <table class="t">
+    <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Table</th><th>Record ID</th><th>IP</th><th>Details</th></tr></thead>
+    <tbody>
+      {% for l in logs %}
+      <tr>
+        <td class="mono small">{{ l.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        <td>{{ l.user.username if l.user else 'system' }}</td>
+        <td><span class="badge">{{ l.action }}</span></td>
+        <td class="mono">{{ l.table_name }}</td>
+        <td class="mono">{{ l.record_id }}</td>
+        <td class="mono small">{{ l.ip_address or '—' }}</td>
+        <td class="small mono">{{ l.new_data or l.old_data or '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

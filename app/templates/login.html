@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In - {{ lab.LAB_NAME }}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="login-wrap">
+  <form class="login-card" method="post" action="/login">
+    <h1>{{ lab.LAB_NAME }}</h1>
+    <p class="mute small" style="margin-bottom:18px">Sign in with your laboratory account</p>
+    {% if error %}
+    <div class="alert bad">{{ error }}</div>
+    {% endif %}
+    <div style="margin-bottom:12px">
+      <label for="username">Username</label>
+      <input id="username" name="username" required autofocus>
+    </div>
+    <div style="margin-bottom:18px">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+    </div>
+    <button class="btn" style="width:100%;justify-content:center" type="submit">Sign in</button>
+  </form>
+</div>
+</body>
+</html>

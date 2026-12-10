@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ lab.LAB_NAME }} - LIMS{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/print.css">
+  <script src="/static/js/htmx.min.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="side">
+    <div class="brand">
+      <b>{{ lab.LAB_NAME }}</b>
+      <span>On-Premise LIMS</span>
+    </div>
+    <nav class="nav">
+      <a href="/" class="{% if active_nav == 'dashboard' %}on{% endif %}">Dashboard</a>
+      {% if user.role in ('Admin', 'Reception', 'Lab_Tech', 'Supervisor') %}
+      <a href="/patients" class="{% if active_nav == 'patients' %}on{% endif %}">Patients</a>
+      <a href="/orders" class="{% if active_nav == 'orders' %}on{% endif %}">Orders &amp; Billing</a>
+      <a href="/specimens" class="{% if active_nav == 'specimens' %}on{% endif %}">Specimens</a>
+      {% endif %}
+      {% if user.role in ('Admin', 'Lab_Tech', 'Supervisor') %}
+      <a href="/worklist" class="{% if active_nav == 'worklist' %}on{% endif %}">Bench Worklist</a>
+      {% endif %}
+      {% if user.role in ('Admin', 'Supervisor') %}
+      <a href="/verification" class="{% if active_nav == 'verification' %}on{% endif %}">Verification</a>
+      {% endif %}
+      <a href="/catalog" class="{% if active_nav == 'catalog' %}on{% endif %}">Test Catalog</a>
+      {% if user.role in ('Admin', 'Supervisor') %}
+      <a href="/audit" class="{% if active_nav == 'audit' %}on{% endif %}">Audit Logs</a>
+      {% endif %}
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="grow"><b>{% block page_title %}LIMS{% endblock %}</b></div>
+      <div class="small mute">{{ user.full_name }} ({{ user.role }})</div>
+      <form method="post" action="/logout" style="margin:0">
+        <button class="btn sec sm" type="submit">Sign out</button>
+      </form>
+    </header>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+</body>
+</html>
