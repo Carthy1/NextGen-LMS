@@ -1,8 +1,0 @@
-@media print {
-  .side, .top, .no-print { display: none !important; }
-  .app-shell { display: block !important; }
-  .content { padding: 0 !important; }
-  body { background: #fff !important; }
-  .card { border: 0 !important; box-shadow: none !important; }
-}
-@page { size: A4; margin: 14mm; }

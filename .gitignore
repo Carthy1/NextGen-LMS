@@ -1,8 +1,5 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
+node_modules/
+data/
+storage/
 .env
-*.db
-*.sqlite3
-.pytest_cache/
+*.log

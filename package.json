@@ -1,0 +1,33 @@
+{
+  "name": "lims",
+  "version": "1.0.0",
+  "description": "Laboratory Information Management System",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test --test-timeout=240000 tests/*.test.js",
+    "seed:demo": "node scripts/demo-data.js",
+    "test:ui": "node scripts/ui-smoke.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "nodemailer": "^10.6.4",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "ws": "^8.23.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

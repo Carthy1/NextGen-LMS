@@ -1,1 +1,0 @@
-# LIMS FastAPI package
